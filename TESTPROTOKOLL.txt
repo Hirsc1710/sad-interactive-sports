@@ -1,6 +1,3 @@
-koerperspiele.html: Syntax OK
-index.html: Syntax OK
-service-worker.js: Syntax OK
-rtc.js: Syntax OK
-server.py: Syntax OK
-Offen: Browser-, WebRTC-, Kamera-, Kalibrierungs- und Gruppen-Praxistests. Keine kommerzielle Abnahme.
+SAD Connection 1.5
+Bestanden: lokale HTTP-Client-Tests mit 20/20 bestätigten Paketen, Punkte, Animation, manuelle Antwort, Wiederanmeldung, Sitzungsschutz. HTTPS/HTTP-Mischbetrieb mit 20/20 Paketen und 20-Zonen-Zustand. Cloud-Modus: dieselben HTTP-Tests, Health-Endpunkt, Sperre des lokalen Zertifikatdownloads und Spielzustand/Punkte. JavaScript-Syntaxprüfung mit Node.
+Nicht getestet: Docker-Build, tatsächliches Cloud-Deployment, Safari auf echten Geräten im Onlinebetrieb, Latenz und Dauertest über das Internet. Die bisherige 1.4 wurde laut Nutzer praktisch erfolgreich getestet. Keine neue Spielmechanik hinzugefügt.

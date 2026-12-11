@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: sad-connection-15
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: SAD_CLOUD
+        value: '1'
