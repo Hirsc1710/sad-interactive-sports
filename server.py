@@ -87,11 +87,11 @@ async def certificate(req):
     return web.FileResponse(path,headers={'Content-Type':'application/x-x509-ca-cert','Content-Disposition':'attachment; filename="SAD-Lokal.cer"','Cache-Control':'no-store'})
 async def asset(req):
     name=req.match_info['name']
-    if name not in ('engine.js','vision.js','mobile.js','offline.js','sw.js','library.js'): raise web.HTTPNotFound()
+    if name not in ('engine.js','vision.js','mobile.js','offline.js','sw.js','library.js','dance.js','dance-core.js'): raise web.HTTPNotFound()
     return web.FileResponse(ROOT/name,headers={'Cache-Control':'no-cache'})
 async def health(req):
     return web.json_response({'version':'1.6','mode':'cloud' if CLOUD else 'local'})
-app=web.Application(client_max_size=8192);app.add_routes([web.get('/',index),web.get('/health',health),web.get('/{name:.*\\.js}',asset),web.get('/SAD-Lokal.cer',certificate),web.post('/room',create),web.post('/join',join),web.post('/sync',sync)])
+app=web.Application(client_max_size=8192);app.add_routes([web.get('/',index),web.get('/dance',lambda req:web.FileResponse(ROOT/'dance.html',headers={'Cache-Control':'no-store'})),web.get('/health',health),web.get('/{name:.*\\.js}',asset),web.get('/SAD-Lokal.cer',certificate),web.post('/room',create),web.post('/join',join),web.post('/sync',sync)])
 async def start_tls(app):
     from tls_setup import prepare,local_ip
     ip=local_ip(); app['lan_ip']=ip

@@ -1,0 +1,29 @@
+SAD Dance Studio – Spiel 13 / Erweiterung 1.6-Dance
+
+Vorhandene Version 1.6 vollständig enthalten. Alle Dateien aus diesem ZIP ins
+bestehende GitHub-Repository laden; Dockerfile und server.py werden ersetzt.
+Render Auto-Deploy, sofern aktiviert, übernimmt den Stand. Danach /dance öffnen
+oder den neuen Link auf der Startseite verwenden. Kein neues Konto erforderlich.
+
+1. iPad: /dance öffnen, Raum erstellen, Kamera & Körpererkennung starten.
+2. iPhone: /dance öffnen, Code eingeben, verbinden. Kinderzahl, Choreografie,
+   Tempo, Dauer einstellen. Musik einmal per Knopfdruck einschalten. Start.
+3. iPhone am Beamer: Projektionsmodus; Doppeltipp auf Bühne zum Verlassen.
+4. iPad nahe der Projektionswand auf die Kinder richten, Abstand so wählen,
+   dass Hände und Füße sichtbar sind. Ausreichend Abstand zwischen Kindern.
+   Bei seitenverkehrter Bewertung Spiegel-Option auf dem iPad umschalten.
+5. Übungsmodus ohne automatische Wertung auch auf einem Gerät möglich.
+
+Wertung: einmal pro Zweier-Takt-Abschnitt Winkelähnlichkeit von acht
+Arm-/Beinsegmenten; 0–100 Punkte pro Abschnitt, normiert auf eingestellte
+Kinderzahl. Erkennungsquote und Ähnlichkeit getrennt. Keine individuellen IDs,
+kein biomechanischer Test, keine Noten für einzelne Kinder. Nicht erfasste
+Personen werden nicht als korrekt nachgetanzte Bewegungen gewertet.
+
+Die gezeichnete 2D-Vortänzerin hat menschliche Proportionen, schattierte Kleidung
+und Gesicht, aber ist keine fotorealistische Aufnahme. Originaler synthetischer
+Beat, keine kommerziellen Songs. MediaPipe-Modell/WASM wird online geladen;
+Video bleibt lokal, nur aggregierte Wertungsdaten gehen zum Spielserver.
+Mit 1–3 Kindern beginnen, dann 5, 10, 15, 20. 20 simultane Posen und Apple-Safari
+sind nicht praktisch verifiziert; bei geringer Erkennungsquote in Teilgruppen
+spielen. Dieses Modul hat keine getestete Offline-Kopplung.
