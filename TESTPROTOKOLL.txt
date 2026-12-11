@@ -1,3 +1,9 @@
-SAD Connection 1.5
-Bestanden: lokale HTTP-Client-Tests mit 20/20 bestätigten Paketen, Punkte, Animation, manuelle Antwort, Wiederanmeldung, Sitzungsschutz. HTTPS/HTTP-Mischbetrieb mit 20/20 Paketen und 20-Zonen-Zustand. Cloud-Modus: dieselben HTTP-Tests, Health-Endpunkt, Sperre des lokalen Zertifikatdownloads und Spielzustand/Punkte. JavaScript-Syntaxprüfung mit Node.
-Nicht getestet: Docker-Build, tatsächliches Cloud-Deployment, Safari auf echten Geräten im Onlinebetrieb, Latenz und Dauertest über das Internet. Die bisherige 1.4 wurde laut Nutzer praktisch erfolgreich getestet. Keine neue Spielmechanik hinzugefügt.
+SAD 1.6 – technische Tests (Entwicklungsumgebung)
+- HTTP: Raum, Rollen, Zustand, 20/20 Ende-zu-Ende-Pakete, manuelle Bestätigung, Trennung/Wiederanmeldung, Token-Schutz bestanden.
+- Lokales TLS: Zertifikat validiert, HTTPS-iPad-Rolle zu HTTP-Handy-Rolle, 20/20 Pakete, 20-Zonen-Zustand bestanden.
+- 7 HTTP-Dateien, sieben Fernbefehle mit Quittung und Blockierung eines offenen Befehls, Zonen 4 bis 20 synchronisiert.
+- 240 Kombinationen aus 12 Spielregeln × 1–20 Kinder: Ziel vorhanden, simulierter Treffer, Zeitende.
+- Synthetisches Bild: vier Farbmarken erkannt, perspektivische Transformation geprüft; zwei farbige bewegte Ballkandidaten erkannt.
+- JavaScript- und Python-Syntax geprüft. ZIP-Integrität geprüft.
+- Browser-End-to-End-Test versucht, aber Navigation zur lokalen Test-URL durch Chromium-Umgebungsrichtlinie blockiert (ERR_BLOCKED_BY_ADMINISTRATOR). Kein erfolgreicher Browser-/iOS-Test in dieser Umgebung.
+- Offen: tatsächliche Kamera-/Beamerkalibrierung, echte Ballkontakte, mehr als zwei Ballkandidaten unter realen Bedingungen, 15–20 Kinder, WebRTC-Offline-Verbindung unter iOS, Render-Veröffentlichung 1.6.

@@ -29,7 +29,7 @@ def active(r,role):
     return bool(p and time.monotonic()-p['seen']<TTL)
 
 def snapshot(r):
-    return {'version':'1.5','state':r['state'],'roles':{k:active(r,k) for k in ('trainer','display')},'acks':r['acks'][-100:],'manual':r['manual']}
+    return {'version':'1.6','state':r['state'],'roles':{k:active(r,k) for k in ('trainer','display')},'acks':r['acks'][-100:],'manual':r['manual'],'command':r.get('command'),'commandAck':r.get('commandAck')}
 
 async def index(req):
     return web.FileResponse(ROOT/'index.html',headers={'Cache-Control':'no-store, max-age=0'})
@@ -56,16 +56,23 @@ async def sync(req):
     if not p or not secrets.compare_digest(str(d.get('token','')),p['token']): raise web.HTTPForbidden(text='Sitzung ungültig')
     p['seen']=r['seen']=time.monotonic(); action=d.get('action')
     if action=='leave': p['seen']=-1e9
+    elif role=='display' and action=='command':
+        cmd=d.get('command')
+        if not isinstance(cmd,dict) or cmd.get('type') not in ('start','stop','calibrate','confirm','clear','pause','resume') or not isinstance(cmd.get('id'),str) or len(cmd['id'])>80: raise web.HTTPBadRequest()
+        if r.get('command') and r.get('commandAck',{}).get('id')!=r['command']['id']: raise web.HTTPConflict(text='Voriger Befehl noch offen')
+        r['command']=cmd
+    elif role=='trainer' and action=='commandAck':
+        if r.get('command') and d.get('id')==r['command']['id']: r['commandAck']={'id':d['id'],'message':str(d.get('message',''))[:300]}
     elif role=='trainer' and action=='state':
         s=r['state']; points=d.get('points',s['points']); running=d.get('running',s['running']);probe=d.get('probe')
         if type(points)!=int or not 0<=points<=1000000 or type(running)!=bool: raise web.HTTPBadRequest()
         if probe is not None and (not isinstance(probe,str) or len(probe)>80): raise web.HTTPBadRequest()
         game=d.get('game',s.get('game'))
         if game is not None:
-            if not isinstance(game,dict) or set(game)!={'zones','lit','remaining','phase'}: raise web.HTTPBadRequest()
-            if type(game['zones'])!=int or game['zones'] not in (4,6,10,12,15,20): raise web.HTTPBadRequest()
+            if not isinstance(game,dict) or not {'zones','lit','remaining','phase'}<=set(game) or len(str(game))>6500: raise web.HTTPBadRequest()
+            if type(game['zones'])!=int or not 4<=game['zones']<=20: raise web.HTTPBadRequest()
             if not isinstance(game['lit'],list) or len(game['lit'])>game['zones'] or any(type(i)!=int or not 0<=i<game['zones'] for i in game['lit']): raise web.HTTPBadRequest()
-            if type(game['remaining'])!=int or not 0<=game['remaining']<=180 or game['phase'] not in ('play','end','pause'): raise web.HTTPBadRequest()
+            if type(game['remaining'])!=int or not 0<=game['remaining']<=180 or game['phase'] not in ('play','end','pause','calibrate','ready'): raise web.HTTPBadRequest()
         r['state']={'points':points,'running':running,'rev':s['rev']+1,'probe':probe,'game':game}
     elif role=='display' and action=='ack':
         probe=d.get('probe'); s=r['state']
@@ -78,9 +85,13 @@ async def certificate(req):
     path=CERTS/'SAD-Lokal.cer'
     if not path.exists(): raise web.HTTPNotFound(text='HTTPS nicht eingerichtet')
     return web.FileResponse(path,headers={'Content-Type':'application/x-x509-ca-cert','Content-Disposition':'attachment; filename="SAD-Lokal.cer"','Cache-Control':'no-store'})
+async def asset(req):
+    name=req.match_info['name']
+    if name not in ('engine.js','vision.js','mobile.js','offline.js','sw.js','library.js'): raise web.HTTPNotFound()
+    return web.FileResponse(ROOT/name,headers={'Cache-Control':'no-cache'})
 async def health(req):
-    return web.json_response({'version':'1.5','mode':'cloud' if CLOUD else 'local'})
-app=web.Application(client_max_size=8192);app.add_routes([web.get('/',index),web.get('/health',health),web.get('/SAD-Lokal.cer',certificate),web.post('/room',create),web.post('/join',join),web.post('/sync',sync)])
+    return web.json_response({'version':'1.6','mode':'cloud' if CLOUD else 'local'})
+app=web.Application(client_max_size=8192);app.add_routes([web.get('/',index),web.get('/health',health),web.get('/{name:.*\\.js}',asset),web.get('/SAD-Lokal.cer',certificate),web.post('/room',create),web.post('/join',join),web.post('/sync',sync)])
 async def start_tls(app):
     from tls_setup import prepare,local_ip
     ip=local_ip(); app['lan_ip']=ip
@@ -96,7 +107,7 @@ if __name__=='__main__':
         if CLOUD:
             runner=web.AppRunner(app);await runner.setup()
             await web.TCPSite(runner,"0.0.0.0",int(os.environ.get("PORT","8080"))).start()
-            print("SAD 1.5 Cloud bereit; HTTPS durch Hosting-Anbieter",flush=True)
+            print("SAD 1.6 Cloud bereit; HTTPS durch Hosting-Anbieter",flush=True)
             try: await asyncio.Event().wait()
             finally: await runner.cleanup()
             return

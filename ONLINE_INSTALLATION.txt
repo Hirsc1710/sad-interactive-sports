@@ -1,7 +1,6 @@
-SAD Connection 1.5 – Betrieb ohne PC vor Ort
-
-Einmalige Einrichtung: ZIP entpacken und Dateien in ein GitHub-Repository laden. Keine lokalen Zertifikate oder Schlüssel hochladen. Bei Render (https://dashboard.render.com/) einen Web Service mit diesem Repository und Docker als Runtime erstellen (oder das render.yaml als Blueprint nutzen). SAD_CLOUD=1 setzen, Health Check /health, genau eine Instanz. Der Anbieter stellt die HTTPS-Adresse bereit. GitHub Pages allein reicht nicht. Tarif und Verfügbarkeit beim Anbieter prüfen; ein kostenloser Tarif kann einschlafen und ist nicht für garantierte Verfügbarkeit geeignet. Alternativ einen anderen Docker-Host mit HTTPS-Reverse-Proxy nutzen. Kein eigener PC muss danach laufen.
-
-Auf iPad und iPhone dieselbe vom Anbieter zugewiesene HTTPS-Adresse in Safari öffnen. iPad – Raum erstellen; Code auf iPhone eingeben; Handy – Verbinden. Server-, Geräte- und 60-Sekunden-Test wiederholen. Kamera auf dem iPad starten, Sternesammler starten, Projektionsmodus auf dem iPhone aktivieren. Internet auf beiden Geräten erforderlich. Kein lokales Zertifikat erforderlich. Kamerabilder bleiben lokal; Raumcode, Spielzustand, Testpakete und Punkte werden über den Server ausgetauscht.
-
-Bei Internetausfall lokale Version über START_WINDOWS.bat verwenden; die bisherige IP bleibt nur bei unveränderter PC-IP erhalten. Räume sind im Arbeitsspeicher und gehen beim Serverneustart verloren. Keine Mehrinstanz-Skalierung. Raumcode nur an die Gegenstation weitergeben. Cloud-Modus hat einfache Versuchslimits, aber keine Kundenkonten oder vollständige Produktionsabsicherung. Nicht für öffentlichen kommerziellen Dauerbetrieb ohne weitere Absicherung und Belastungstest freigeben.
+SAD 1.6: Onlineinstallation auf Render
+1. Version 1.5 nicht überschreiben. Ein separates GitHub-Repository z.B. sad-interactive-sports-16 oder separaten Branch erstellen.
+2. Entpackte Dateien ins Repository hochladen, inklusive Dockerfile, server.py, index.html, engine.js, vision.js, library.js, mobile.js, offline.js, sw.js, requirements.txt, tls_setup.py. Die Tests und Texte können ebenfalls hochgeladen werden.
+3. Render > New > Web Service. Repository/Branch wählen. Docker, Frankfurt sofern verfügbar, Root Directory leer, Free zum Testen. Dockerfile enthält SAD_CLOUD=1, PORT=8080. Render stellt HTTPS bereit. Health check /health. Version 1.6 muss gemeinsam auf iPhone/iPad geladen werden.
+4. Erst nach „Your service is live“ die neue öffentliche URL auf beiden Geräten öffnen. Bestehende 1.5 URL bleibt unangetastet.
+5. Kostenloser Tarif kann bei Inaktivität pausieren, Start und Latenz vor dem Sporteinsatz prüfen.

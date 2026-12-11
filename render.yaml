@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: sad-connection-15
+    name: sad-connection-16-pilot
     runtime: docker
     plan: free
     healthCheckPath: /health
