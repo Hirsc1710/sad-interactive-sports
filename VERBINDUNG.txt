@@ -1,0 +1,17 @@
+SAD PRO 8.4 – Connection Edition
+
+A. GitHub Pages (kein Server):
+Alle Dateien hochladen (index.html ist Startseite). Auf beiden Geräten dieselbe HTTPS-Seite öffnen. Handy am Beamer lassen. Auf beiden Geräten unter Geräte verbinden „Direkt (WebRTC ohne Server)“ wählen. iPad: Trainerstation; Handy: Beamer. Beide im selben WLAN, kein isoliertes Gastnetz.
+1. iPad: Code erstellen; gesamten Angebotstext kopieren und z.B. per Nachricht ans Handy senden.
+2. Handy: Angebot in Empfangener Code einfügen, Code erstellen. Antwort vollständig zurücksenden.
+3. iPad: Antwort in Empfangener Code einfügen, Antwort übernehmen. Verbindung testen. Erst dann Kamera und Spiel starten.
+Direkter Modus benötigt keinen Signalisierungsserver, kann aber durch WLAN-Isolation oder iOS-Netzwerkregeln blockiert werden.
+
+B. Automatische Suche (Server erforderlich):
+server.py mit Python 3 und requirements.txt auf einem HTTPS-fähigen Webhost betreiben. Start: pip install -r requirements.txt; python server.py. Der Host muss WebSocket-Upgrades /signal unterstützen und HTTPS bereitstellen. PORT wird aus der Umgebung gelesen. /health muss JSON mit ok:true liefern. Beispielsweise den gesamten Ordner als Python-Webservice bereitstellen; nicht nur GitHub Pages. Auf beiden Geräten dieselbe HTTPS-Adresse öffnen oder die Server-Adresse in der GitHub-Seite eintragen. Beide wählen Automatisch (Server), denselben privaten Raumschlüssel (mindestens 8 Zeichen, möglichst zufällig und lang), verschiedene Rollen, Geräte suchen / verbinden. Verbindung testen. Nur die virtuelle Spielfläche wird als JPEG übertragen; keine Kamerabilder. Server-Modus überträgt Frames über den Server, nicht über WebRTC. Für öffentliche kommerzielle Nutzung fehlen Authentifizierung, Zugriffs- und Lastbegrenzung sowie Betriebs- und Datenschutzprüfung.
+
+C. Bei Wechsel zwischen Ball- und Bewegungsspielen muss die Verbindung auf der neuen Seite neu hergestellt werden. Automatische Verbindung merkt Raum und Rolle pro Browser-Tab. Bei direkter Verbindung müssen Codes erneut ausgetauscht werden.
+
+D. Kamerazugriff erfordert HTTPS. Für Wandspiele iPad hinter den Kindern mit freier Sicht auf die Wand. Für Bewegungsspiele vor den Kindern.
+
+Tests: Python-Syntax, rtc.js-Syntax und Server-Integration (Raumzuordnung, Binärdaten, Ping/Pong, Trennung, Wiederbeitritt) bestanden. Kein realer iPad-/iPhone-/Beamer-Test, keine WebRTC-Endgeräteprüfung, keine kommerzielle Freigabe. Die Spiele sind unverändert aus 8.3 übernommen.
